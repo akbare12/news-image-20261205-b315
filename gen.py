@@ -87,11 +87,11 @@ kpis = [("12+", "killed in Ukraine strikes", "2"), ("8", "Reko Diq hostages dead
 kw = W / len(kpis)
 for i, (v, lab, sup) in enumerate(kpis):
     x = i * kw
-    d.rectangle([x + 3, 150, x + kw - 3, 202], fill=WHITE, outline=(205, 190, 160), width=1)
+    d.rectangle([x + 3, 150, x + kw - 3, 202], fill=(52, 34, 44), outline=GOLD, width=1)
     d.rectangle([x + 3, 150, x + kw - 3, 156], fill=[RED, TEAL, BLUE, RED, GREEN, GREEN, (170, 110, 20)][i])
-    d.text((x + 10, 158), v, font=fit(v, SERIF, 27, kw - 34), fill=INK)
-    d.text((x + kw - 20, 158), sup, font=F(SANSB, 12), fill=RED)
-    para(x + 10, 188, lab, SANS, 10, kw - 18, fill=GREY, lh=11, maxlines=1)
+    d.text((x + 10, 158), v, font=fit(v, SERIF, 27, kw - 34), fill=CREAM)
+    d.text((x + kw - 20, 158), sup, font=F(SANSB, 12), fill=GOLD)
+    para(x + 10, 188, lab, SANS, 10, kw - 18, fill=(220, 205, 185), lh=11, maxlines=1)
 
 # ---------- drawn scenes ----------
 def scene(x, y, w, h, kind, sky):
@@ -241,13 +241,13 @@ heroes = [
 hy, hh, hw = 208, 224, (W - 36) / 3
 for i, (n, kick, kind, sky, head, body, why, status, col) in enumerate(heroes):
     x = 12 + i * (hw + 6)
-    d.rectangle([x, hy, x + hw, hy + hh], fill=WHITE, outline=(190, 175, 150), width=1)
+    d.rectangle([x, hy, x + hw, hy + hh], fill=(58, 32, 40), outline=GOLD, width=1)
     scene(x + 4, hy + 4, hw - 8, 96, kind, sky)
     num_badge(x + 20, hy + 20, n, col)
-    d.text((x + 10, hy + 104), kick, font=F(SANSB, 12), fill=col)
-    yy = para(x + 10, hy + 120, head, SERIF, 21, hw - 20, lh=24, maxlines=2)
-    yy = para(x + 10, yy + 2, body, SANS, 12, hw - 20, fill=(60, 56, 52), lh=15, maxlines=3)
-    d.text((x + 10, hy + hh - 24), why, font=fit(why, SANSB, 11, hw - 118), fill=INK)
+    d.text((x + 10, hy + 104), kick, font=F(SANSB, 12), fill=GOLD)
+    yy = para(x + 10, hy + 120, head, SERIF, 21, hw - 20, fill=CREAM, lh=24, maxlines=2)
+    yy = para(x + 10, yy + 2, body, SANS, 12, hw - 20, fill=(228, 216, 198), lh=15, maxlines=3)
+    d.text((x + 10, hy + hh - 24), why, font=fit(why, SANSB, 11, hw - 118), fill=GOLD)
     chip(x + hw - 104, hy + hh - 27, status, col, size=10)
 
 # ---------- cards 4-13 ----------
@@ -266,17 +266,17 @@ cards = [
 cy, chh, cw = 440, 104, (W - 24 - 4 * 6) / 5
 for i, (n, kick, kind, sky, head, body, status, col) in enumerate(cards):
     x = 12 + (i % 5) * (cw + 6); y = cy + (i // 5) * (chh + 6)
-    d.rectangle([x, y, x + cw, y + chh], fill=WHITE, outline=(190, 175, 150), width=1)
+    d.rectangle([x, y, x + cw, y + chh], fill=(240, 226, 196) if i % 2 == 0 else (36, 58, 66), outline=(190, 175, 150), width=1)
     scene(x + 3, y + 3, cw - 6, 44, kind, sky)
     num_badge(x + 16, y + 16, n, col, r=11)
-    d.text((x + 7, y + 50), kick, font=fit(kick, SANSB, 9, cw - 14), fill=col)
-    yy = para(x + 7, y + 62, head, SANSB, 12, cw - 14, lh=14, maxlines=2)
-    para(x + 7, max(yy, y + 88), body, SANS, 9, cw - 14, fill=GREY, lh=11, maxlines=1)
+    d.text((x + 7, y + 50), kick, font=fit(kick, SANSB, 9, cw - 14), fill=col if i % 2 == 0 else GOLD)
+    yy = para(x + 7, y + 62, head, SANSB, 12, cw - 14, fill=INK if i % 2 == 0 else CREAM, lh=14, maxlines=2)
+    para(x + 7, max(yy, y + 88), body, SANS, 9, cw - 14, fill=GREY if i % 2 == 0 else (210, 220, 222), lh=11, maxlines=1)
 
 # ---------- bottom: map (left) + ALSO (dark) ----------
 by, bh = 660, 258
 mx, mw = 12, 352
-d.rectangle([mx, by, mx + mw, by + bh], fill=(176, 210, 228), outline=(150, 135, 110), width=1)
+d.rectangle([mx, by, mx + mw, by + bh], fill=(20, 66, 82), outline=(150, 135, 110), width=1)
 d.rectangle([mx, by, mx + mw, by + 24], fill=TEAL)
 d.text((mx + 10, by + 5), "WORLD MAP - PINS 1-13 = PICTURED STORIES", font=fit("WORLD MAP - PINS 1-13 = PICTURED STORIES", SANSB, 12, mw - 20), fill=WHITE)
 # simplified whole-world continents (relative coords in map area)
@@ -296,7 +296,7 @@ pins = {1:(62,72), 2:(196,50), 3:(238,76), 4:(146,104), 5:(222,92), 6:(208,84), 
 pin_col = {1:BLUE, 2:RED, 3:TEAL}
 for n, (px, py) in pins.items():
     num_badge(mx + px, by + 28 + py, n, pin_col.get(n, (70, 70, 80)), r=10)
-d.text((mx + 10, by + bh - 20), "6 continents: N/S America, Europe, Africa, Asia, Oceania", font=fit("6 continents: N/S America, Europe, Africa, Asia, Oceania", SANSB, 11, mw - 20), fill=(30, 60, 80))
+d.text((mx + 10, by + bh - 20), "6 continents: N/S America, Europe, Africa, Asia, Oceania", font=fit("6 continents: N/S America, Europe, Africa, Asia, Oceania", SANSB, 11, mw - 20), fill=CREAM)
 
 also = [
     (14, "Bitcoin drops to ~$40.8-42k, $4.3B liquidations", "DATA"),
